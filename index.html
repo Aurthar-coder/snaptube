@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+  <meta charset=”UTF-8” />
+  <meta name=”viewport” content=”width=device-width, initial-scale=1.0” />
+  <title>SnapTube — Watch • Share • Connect</title>
+  <style>
+•	{
+      Box-sizing: border-box;
+      Margin: 0;
+      Padding: 0;
+      Font-family: -apple-system, BlinkMacSystemFont, “Inter”, “Segoe UI”, Roboto, sans-serif;
+    }
+
+    Body {
+      Background-color: #09090b;
+      Color: #f4f4f5;
+      Display: flex;
+      Justify-content: center;
+      Align-items: center;
+      Padding: 12px;
+      Min-height: 100vh;
+    }
+
+    .phone-frame {
+      Width: 100%;
+      Max-width: 410px;
+      Height: 760px;
+      Background-color: #000000;
+      Border: 1px solid #27272a;
+      Border-radius: 36px;
+      Overflow: hidden;
+      Box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      Position: relative;
+      Display: flex;
+      Flex-direction: column;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    .login-screen {
+      Flex: 1;
+      Padding: 40px 26px;
+      Display: flex;
+      Flex-direction: column;
+      Justify-content: center;
+      Text-align: center;
+      Background: radial-gradient(circle at top, #18181b 0%, #000000 75%);
+    }
+
+    .app-icon {
+      Width: 72px;
+      Height: 72px;
+      Margin: 0 auto 16px;
+      Border-radius: 20px;
+      Background: linear-gradient(145deg, #1d9bf0, #0066cc);
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Font-size: 30px;
+      Color: #ffffff;
+      Box-shadow: 0 10px 25px rgba(29, 155, 240, 0.25);
+    }
+
+    .brand-title {
+      Font-size: 26px;
+      Font-weight: 700;
+      Letter-spacing: -0.5px;
+      Color: #ffffff;
+    }
+
+    .tagline {
+      Font-size: 13px;
+      Color: #a1a1aa;
+      Margin: 6px 0 28px;
+    }
+
+    .input-group {
+      Text-align: left;
+      Margin-bottom: 14px;
+    }
+
+    .input-group label {
+      Display: block;
+      Font-size: 12px;
+      Color: #a1a1aa;
+      Margin-bottom: 6px;
+      Font-weight: 500;
+    }
+
+    .input-field {
+      Width: 100%;
+      Padding: 13px 14px;
+      Border-radius: 12px;
+      Border: 1px solid #27272a;
+      Background: #121215;
+      Color: #ffffff;
+      Font-size: 14px;
+      Outline: none;
+      Transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      Border-color: #1d9bf0;
+    }
+
+    .error-msg {
+      Color: #ef4444;
+      Font-size: 12px;
+      Text-align: left;
+      Margin-bottom: 12px;
+      Display: none;
+    }
+
+    .btn-primary {
+      Width: 100%;
+      Padding: 13px;
+      Border: none;
+      Border-radius: 12px;
+      Background: #1d9bf0;
+      Color: #ffffff;
+      Font-weight: 600;
+      Font-size: 15px;
+      Cursor: pointer;
+      Margin-top: 6px;
+      Transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      Background: #1a8cd8;
+    }
+
+    .helper-note {
+      Margin-top: 18px;
+      Font-size: 12px;
+      Color: #71717a;
+    }
+    /* ================= MAIN APP LAYOUT ================= */
+    .main-app {
+      Display: none;
+      Flex: 1;
+      Flex-direction: column;
+      Height: 100%;
+      Overflow: hidden;
+    }
+
+    .top-bar {
+      Display: flex;
+      Justify-content: space-between;
+      Align-items: center;
+      Padding: 14px 20px;
+      Background: #000000;
+      Border-bottom: 1px solid #18181b;
+      Flex-shrink: 0;
+    }
+
+    .top-icons {
+      Display: flex;
+      Gap: 8px;
+    }
+
+    .icon-btn {
+      Width: 36px;
+      Height: 36px;
+      Border-radius: 50%;
+      Background: #18181b;
+      Border: 1px solid #27272a;
+      Color: #e4e4e7;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Cursor: pointer;
+      Font-size: 14px;
+      Position: relative;
+    }
+
+    .icon-btn:hover {
+      Background: #27272a;
+    }
+
+    .badge-dot {
+      Position: absolute;
+      Top: 6px;
+      Right: 7px;
+      Width: 7px;
+      Height: 7px;
+      Border-radius: 50%;
+      Background: #1d9bf0;
+    }
+
+    .scroll-content {
+      Flex: 1;
+      Overflow-y: auto;
+      Padding-bottom: 20px;
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      Width: 0px;
+    }
+
+    .tab-view {
+      Display: none;
+    }
+
+    .tab-view.active {
+      Display: block;
+    }
+
+    /* ================= STORIES ================= */
+    .stories {
+      Display: flex;
+      Gap: 14px;
+      Padding: 14px 20px;
+      Overflow-x: auto;
+      Border-bottom: 1px solid #18181b;
+    }
+
+    .stories::-webkit-scrollbar {
+      Display: none;
+    }
+
+    .story-item {
+      Text-align: center;
+      Font-size: 11px;
+      Color: #a1a1aa;
+      Flex-shrink: 0;
+      Cursor: pointer;
+    }
+
+    .story-circle {
+      Width: 60px;
+      Height: 60px;
+      Border-radius: 50%;
+      Padding: 2.5px;
+      Background: linear-gradient(135deg, #1d9bf0, #38bdf8);
+      Margin-bottom: 6px;
+    }
+
+    .story-circle.muted {
+      Background: #27272a;
+    }
+
+    .story-inner {
+      Width: 100%;
+      Height: 100%;
+      Border-radius: 50%;
+      Background: #121215;
+      Border: 2px solid #000000;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Font-weight: 600;
+      Color: #f4f4f5;
+      Font-size: 15px;
+    }
+
+    /* ================= FEED POSTS ================= */
+    .feed-container {
+      Padding: 14px 16px;
+      Display: flex;
+      Flex-direction: column;
+      Gap: 16px;
+    }
+
+    .post-card {
+      Background: #121215;
+      Border: 1px solid #27272a;
+      Border-radius: 18px;
+      Padding: 14px;
+    }
+
+    .post-user {
+      Display: flex;
+      Align-items: center;
+      Justify-content: space-between;
+      Margin-bottom: 10px;
+    }
+
+    .user-badge {
+      Display: flex;
+      Align-items: center;
+      Gap: 10px;
+    }
+
+    .avatar-sm {
+      Width: 36px;
+      Height: 36px;
+      Border-radius: 50%;
+      Background: #27272a;
+      Color: #ffffff;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Font-weight: 600;
+      Font-size: 13px;
+    }
+
+    .btn-follow {
+      Background: #f4f4f5;
+      Color: #09090b;
+      Border: none;
+      Padding: 6px 14px;
+      Border-radius: 20px;
+      Font-weight: 600;
+      Font-size: 12px;
+      Cursor: pointer;
+    }
+
+    .btn-follow.following {
+      Background: #27272a;
+      Color: #f4f4f5;
+    }
+
+    .post-caption {
+      Font-size: 13px;
+      Color: #e4e4e7;
+      Margin-bottom: 10px;
+      Line-height: 1.4;
+    }
+
+    .video-preview {
+      Height: 185px;
+      Border-radius: 14px;
+      Background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      Border: 1px solid #27272a;
+      Display: flex;
+      Flex-direction: column;
+      Align-items: center;
+      Justify-content: center;
+      Position: relative;
+      Margin-bottom: 12px;
+      Cursor: pointer;
+    }
+
+    .play-btn {
+      Width: 48px;
+      Height: 48px;
+      Border-radius: 50%;
+      Background: rgba(255, 255, 255, 0.14);
+      Backdrop-filter: blur(8px);
+      Border: 1px solid rgba(255, 255, 255, 0.35);
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Font-size: 18px;
+      Color: #ffffff;
+    }
+
+    .video-stats {
+      Position: absolute;
+      Bottom: 10px;
+      Left: 12px;
+      Right: 12px;
+      Display: flex;
+      Justify-content: space-between;
+      Font-size: 11px;
+      Color: #e4e4e7;
+      Background: rgba(0, 0, 0, 0.7);
+      Padding: 4px 10px;
+      Border-radius: 8px;
+    }
+
+    .post-actions {
+      Display: flex;
+      Justify-content: space-between;
+      Font-size: 12px;
+      Color: #d4d4d8;
+    }
+
+    .action-pill {
+      Background: #18181b;
+      Border: 1px solid #27272a;
+      Padding: 7px 12px;
+      Border-radius: 10px;
+      Cursor: pointer;
+      User-select: none;
+    }
+
+    .action-pill.liked {
+      Color: #1d9bf0;
+      Border-color: #1d9bf0;
+      Background: rgba(29, 155, 240, 0.12);
+    }
+
+    .action-pill.saved {
+      Color: #38bdf8;
+      Border-color: #38bdf8;
+    }
+    /* ================= EXPLORE TAB ================= */
+    .explore-wrap {
+      Padding: 16px 20px;
+    }
+
+    .search-bar {
+      Width: 100%;
+      Padding: 11px 14px;
+      Border-radius: 12px;
+      Border: 1px solid #27272a;
+      Background: #121215;
+      Color: #ffffff;
+      Font-size: 13px;
+      Margin-bottom: 14px;
+      Outline: none;
+    }
+
+    .pills {
+      Display: flex;
+      Gap: 8px;
+      Overflow-x: auto;
+      Margin-bottom: 16px;
+    }
+
+    .pill {
+      Padding: 6px 14px;
+      Border-radius: 20px;
+      Font-size: 12px;
+      Font-weight: 500;
+      Background: #18181b;
+      Border: 1px solid #27272a;
+      Color: #a1a1aa;
+      Cursor: pointer;
+      White-space: nowrap;
+    }
+
+    .pill.active {
+      Background: #f4f4f5;
+      Color: #09090b;
+      Font-weight: 600;
+    }
+
+    .explore-grid {
+      Display: grid;
+      Grid-template-columns: 1fr 1fr;
+      Gap: 10px;
+    }
+
+    .explore-tile {
+      Padding: 16px 12px;
+      Border-radius: 14px;
+      Background: #121215;
+      Border: 1px solid #27272a;
+      Font-weight: 600;
+      Font-size: 13px;
+      Color: #f4f4f5;
+      Min-height: 85px;
+      Display: flex;
+      Flex-direction: column;
+      Justify-content: space-between;
+      Cursor: pointer;
+    }
+
+    .explore-tile small {
+      Color: #1d9bf0;
+      Font-weight: 500;
+    }
+
+    /* ================= CREATE POST TAB ================= */
+    .create-wrap {
+      Padding: 20px;
+    }
+
+    .textarea-field {
+      Width: 100%;
+      Height: 110px;
+      Padding: 12px;
+      Border-radius: 12px;
+      Border: 1px solid #27272a;
+      Background: #121215;
+      Color: #ffffff;
+      Font-size: 14px;
+      Resize: none;
+      Margin-bottom: 14px;
+      Outline: none;
+    }
+
+    /* ================= REELS TAB ================= */
+    .reel-box {
+      Margin: 16px 20px;
+      Height: 520px;
+      Border-radius: 22px;
+      Background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+      Border: 1px solid #27272a;
+      Padding: 20px;
+      Display: flex;
+      Flex-direction: column;
+      Justify-content: space-between;
+      Position: relative;
+    }
+
+    .reel-side-actions {
+      Position: absolute;
+      Right: 16px;
+      Bottom: 80px;
+      Display: flex;
+      Flex-direction: column;
+      Gap: 14px;
+      Align-items: center;
+    }
+
+    .reel-btn {
+      Width: 42px;
+      Height: 42px;
+      Border-radius: 50%;
+      Background: #18181b;
+      Border: 1px solid #27272a;
+      Color: #ffffff;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Cursor: pointer;
+      Font-size: 15px;
+    }
+
+    /* ================= PROFILE TAB ================= */
+    .profile-wrap {
+      Padding: 20px;
+    }
+
+    .profile-header {
+      Display: flex;
+      Align-items: center;
+      Gap: 16px;
+      Margin-bottom: 16px;
+    }
+
+    .profile-avatar-lg {
+      Width: 68px;
+      Height: 68px;
+      Border-radius: 50%;
+      Background: #1d9bf0;
+      Color: #ffffff;
+      Font-size: 26px;
+      Font-weight: 700;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+    }
+
+    .stats-row {
+      Display: flex;
+      Justify-content: space-around;
+      Background: #121215;
+      Border: 1px solid #27272a;
+      Border-radius: 14px;
+      Padding: 14px;
+      Margin: 16px 0;
+      Text-align: center;
+    }
+
+    .stats-row strong {
+      Display: block;
+      Font-size: 16px;
+      Color: #ffffff;
+    }
+
+    .stats-row small {
+      Color: #71717a;
+      Font-size: 11px;
+    }
+
+    /* ================= OVERLAY DRAWERS (DMS, COMMENTS, STORY) ================= */
+    .overlay-panel {
+      Display: none;
+      Position: absolute;
+      Inset: 0;
+      Background: #000000;
+      z-index: 40;
+      flex-direction: column;
+    }
+
+    .overlay-header {
+      Display: flex;
+      Justify-content: space-between;
+      Align-items: center;
+      Padding: 16px 20px;
+      Border-bottom: 1px solid #18181b;
+    }
+
+    .chat-list {
+      Padding: 16px 20px;
+      Display: flex;
+      Flex-direction: column;
+      Gap: 12px;
+      Flex: 1;
+      Overflow-y: auto;
+    }
+
+    .contact-card {
+      Display: flex;
+      Align-items: center;
+      Justify-content: space-between;
+      Padding: 12px;
+      Background: #121215;
+      Border: 1px solid #27272a;
+      Border-radius: 14px;
+      Cursor: pointer;
+    }
+
+    .chat-messages {
+      Flex: 1;
+      Padding: 16px 20px;
+      Overflow-y: auto;
+      Display: flex;
+      Flex-direction: column;
+      Gap: 10px;
+    }
+
+    .msg-bubble {
+      Max-width: 78%;
+      Padding: 10px 14px;
+      Border-radius: 16px;
+      Font-size: 13px;
+      Line-height: 1.4;
+    }
+
+    .msg-them {
+      Background: #18181b;
+      Color: #f4f4f5;
+      Align-self: flex-start;
+    }
+
+    .msg-me {
+      Background: #1d9bf0;
+      Color: #ffffff;
+      Align-self: flex-end;
+    }
+
+    .chat-input-bar {
+      Display: flex;
+      Gap: 8px;
+      Padding: 12px 16px;
+      Border-top: 1px solid #18181b;
+      Background: #09090b;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      Display: flex;
+      Justify-content: space-around;
+      Align-items: center;
+      Padding: 10px 0 14px;
+      Background: #000000;
+      Border-top: 1px solid #18181b;
+      Flex-shrink: 0;
+    }
+
+    .nav-item {
+      Font-size: 11px;
+      Color: #71717a;
+      Text-align: center;
+      Cursor: pointer;
+      User-select: none;
+    }
+
+    .nav-item.active {
+      Color: #ffffff;
+      Font-weight: 600;
+    }
+
+    .nav-create {
+      Background: #1d9bf0;
+      Color: #ffffff;
+      Width: 38px;
+      Height: 38px;
+      Border-radius: 12px;
+      Display: flex;
+      Align-items: center;
+      Justify-content: center;
+      Font-size: 18px;
+      Cursor: pointer;
+    }
+
+    .toast {
+      Position: absolute;
+      Bottom: 78px;
+      Left: 50%;
+      Transform: translateX(-50%);
+      Background: #27272a;
+      Color: #ffffff;
+      Padding: 8px 16px;
+      Border-radius: 20px;
+      Font-size: 12px;
+      Display: none;
+      z-index: 60;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class=”phone-frame”>
+    <div class=”toast” id=”toastMsg”>Action completed</div>
+
+    <!-- ================= SCREEN 1: CUSTOM GMAIL LOGIN ================= 
+    <div class=”login-screen” id=”loginScreen”>
+      <div class=”app-icon”>▶</div>
+      <div class=”brand-title”>SnapTube</div>
+      <div class=”tagline”>Watch • Share • Connect</div>
+
+      <form onsubmit=”verifyAndLogin(event)” novalidate>
+        <div class=”input-group”>
+          <label>Gmail Address</label>
+          <input type=”email” id=”gmailInput” class=”input-field” placeholder=”Enter your @gmail.com address” required />
+        </div>
+        <div class=”input-group”>
+          <label>Password</label>
+          <input type=”password” id=”passwordInput” class=”input-field” placeholder=”Enter password (min 6 characters)” required />
+        </div>
+        <div class=”error-msg” id=”loginError”>Please enter a valid @gmail.com address and a 6+ character password.</div>
+        <button type=”submit” class=”btn-primary”>Verify & Sign In</button>
+      </form>
+
+      <div class=”helper-note”>Only verified @gmail.com accounts are supported</div>
+    </div>
+
+    <!-- ================= SCREEN 2: MAIN APP ================= 
+    <div class=”main-app” id=”mainApp”>
+      <!—Top Bar 
+      <div class=”top-bar”>
+        <strong style=”font-size: 19px; color: #ffffff; letter-spacing: -0.4px;”>SnapTube</strong>
+        <div class=”top-icons”>
+          <button type=”button” class=”icon-btn” title=”Notifications” onclick=”openOverlay(‘notifPanel’)”>
+            🔔<span class=”badge-dot”></span>
+          </button>
+          <button type=”button” class=”icon-btn” title=”Messages” onclick=”openOverlay(‘dmPanel’)”>
+            ✉<span class=”badge-dot”></span>
+          </button>
+          <button type=”button” class=”icon-btn” title=”Logout” onclick=”logout()”>🚪</button>
+        </div>
+      </div>
+
+      <!—Scrollable Views 
+      <div class=”scroll-content”>
+        <!—TAB 1: HOME FEED 
+        <div class=”tab-view active” id=”tab-home”>
+          <div class=”stories”>
+            <div class=”story-item” onclick=”switchTab(‘create’)”>
+              <div class=”story-circle muted”><div class=”story-inner”>+</div></div>
+              Your Story
+            </div>
+            <div class=”story-item” onclick=”viewStory(‘Ananya’, ‘Exploring Chennai Marina Beach at sunrise! 🌊’)”>
+              <div class=”story-circle”><div class=”story-inner”>A</div></div>
+              Ananya
+            </div>
+            <div class=”story-item” onclick=”viewStory(‘Vikram’, ‘Just finished building my new PC setup 💻’)”>
+              <div class=”story-circle”><div class=”story-inner”>V</div></div>
+              Vikram
+            </div>
+            <div class=”story-item” onclick=”viewStory(‘Priya’, ‘Late night lo-fi beats & coding session 🎧’)”>
+              <div class=”story-circle”><div class=”story-inner”>P</div></div>
+              Priya
+            </div>
+          </div>
+
+          <div class=”feed-container” id=”feedList”>
+            <!—Post 1 
+            <div class=”post-card”>
+              <div class=”post-user”>
+                <div class=”user-badge”>
+                  <div class=”avatar-sm”>TV</div>
+                  <div>
+                    <strong style=”font-size:14px;”>TechVibes</strong>
+                    <div style=”font-size: 11px; color: #71717a;”>2h ago</div>
+                  </div>
+                </div>
+                <button type=”button” class=”btn-follow” onclick=”toggleFollow(this)”>Follow</button>
+              </div>
+              <div class=”post-caption”>Top 5 AI tools you should try in 2026 to speed up your workflow! 🚀</div>
+              <div class=”video-preview” onclick=”togglePlay(this)”>
+                <div class=”play-btn”>▶</div>
+                <div class=”video-stats”>
+                  <span>125K views</span>
+                  <span>0:45</span>
+                </div>
+              </div>
+              <div class=”post-actions”>
+                <span class=”action-pill” onclick=”toggleLike(this, 1250)”>♥ <b class=”like-count”>1250</b></span>
+                <span class=”action-pill” onclick=”openComments(‘TechVibes’)”>💬 Comment</span>
+                <span class=”action-pill” onclick=”showToast(‘Link copied to clipboard!’)”>➤ Share</span>
+                <span class=”action-pill” onclick=”toggleSave(this)”>🔖</span>
+              </div>
+            </div>
+
+            <!—Post 2 
+            <div class=”post-card”>
+              <div class=”post-user”>
+                <div class=”user-badge”>
+                  <div class=”avatar-sm”>AR</div>
+                  <div>
+                    <strong style=”font-size:14px;”>Ananya Roy</strong>
+                    <div style=”font-size: 11px; color: #71717a;”>5h ago</div>
+                  </div>
+                </div>
+                <button type=”button” class=”btn-follow” onclick=”toggleFollow(this)”>Follow</button>
+              </div>
+              <div class=”post-caption”>Weekend road trip through the Western Ghats. The mist was unreal! ⛰️</div>
+              <div class=”video-preview” onc
