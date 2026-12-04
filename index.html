@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapTube — Watch • Share • Connect</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: 780px;
+      background-color: #000000;
+      border: 1px solid #27272a;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-screen {
+      flex: 1;
+      padding: 40px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #18181b 0%, #000000 75%);
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1d9bf0, #0066cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(29, 155, 240, 0.25);
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin: 6px 0 28px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: #121215;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #1d9bf0;
+    }
+
+    .error-msg {
+      color: #ef4444;
+      font-size: 12px;
+      text-align: left;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #1d9bf0;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #1a8cd8;
+    }
+
+    .helper-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #71717a;
+    }
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapTube — Watch • Share • Connect</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      min-height: 100vh;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
+      height: 780px;
+      background-color: #000000;
+      border: 1px solid #27272a;
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-screen {
+      flex: 1;
+      padding: 40px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top, #18181b 0%, #000000 75%);
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #1d9bf0, #0066cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(29, 155, 240, 0.25);
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: #a1a1aa;
+      margin: 6px 0 28px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: #a1a1aa;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: #121215;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #1d9bf0;
+    }
+
+    .error-msg {
+      color: #ef4444;
+      font-size: 12px;
+      text-align: left;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #1d9bf0;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: #1a8cd8;
+    }
+
+    .helper-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #71717a;
+    }
+    .explore-wrap {
+      padding: 12px 14px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: #121215;
+      color: #ffffff;
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      background: #18181b;
+      border: 1px solid #27272a;
+      color: #a1a1aa;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill.active {
+      background: #f4f4f5;
+      color: #09090b;
+      font-weight: 600;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .explore-tile {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      background: #18181b;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .explore-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .explore-label {
+      position: absolute;
+      bottom: 4px;
+      left: 6px;
+      right: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .create-wrap {
+      padding: 18px;
+    }
+
+    .upload-dropzone {
+      width: 100%;
+      height: 220px;
+      border: 1.5px dashed #3f3f46;
+      border-radius: 16px;
+      background: #121215;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .upload-dropzone img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .textarea-field {
+      width: 100%;
+      height: 85px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #27272a;
+      background: #121215;
+      color: #ffffff;
+      font-size: 14px;
+      resize: none;
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .reel-container {
+      position: relative;
+      height: 620px;
+      width: 100%;
+      background: #121215;
+      overflow: hidden;
+    }
+
+    .reel-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.82);
+    }
+
+    .reel-overlay-ui {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 40%, rgba(0,0,0,0.85) 100%);
+    }
+
+    .reel-side-actions {
+      position: absolute;
+      right: 14px;
+      bottom: 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .reel-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .profile-wrap {
+      padding-bottom: 20px;
+    }
+
+    .profile-top {
+      padding: 18px 18px 12px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d9bf0, #0066cc);
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-stats-inline {
+      display: flex;
+      flex: 1;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .profile-stats-inline strong {
+      display: block;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .profile-stats-inline small {
+      font-size: 11px;
+      color: #a1a1aa;
+    }
+
+    .profile-grid-header {
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f4f4f5;
+      margin-top: 14px;
+    }
+
+    .profile-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .profile-photo-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .overlay-panel {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #000000;
+      z-index: 40;
+      flex-direction: column;
+    }
+
+    .overlay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid #18181b;
+    }
+
+    .chat-list {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px;
+      background: #121215;
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .msg-them {
+      background: #18181b;
+      color: #f4f4f5;
+      align-self: flex-start;
+    }
+
+    .msg-me {
+      background: #1d9bf0;
+      color: #ffffff;
+      align-self: flex-end;
+    }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      border-top: 1px solid #18181b;
+      background: #09090b;
+    }
+
+    .story-progress-bar {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .story-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0 14px;
+      background: #000000;
+      border-top: 1px solid #18181b;
+      flex-shrink: 0;
+    }
+
+    .nav-item {
+      font-size: 11px;
+      color: #71717a;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nav-item.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-create {
+      background: #1d9bf0;
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #27272a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: none;
+      z-index: 60;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-frame">
+    <div class="toast" id="toastMsg">Action completed</div>
+    <input type="file" id="storyFileInput" accept="image/*" style="display:none;" onchange="handleStoryUpload(event)" />
+
+    <div class="login-screen" id="loginScreen">
+      <div class="app-icon">▶</div>
+      <div class="brand-title">SnapTube</div>
+      <div class="tagline">Watch • Share • Connect</div>
+
+      <form onsubmit="verifyAndLogin(event)" novalidate>
+        <div class="input-group">
+          <label>Gmail Address</label>
+          <input type="email" id="gmailInput" class="input-field" placeholder="Enter your @gmail.com address" required />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="passwordInput" class="input-field" placeholder="Enter password (min 6 characters)" required />
+        </div>
+        <div class="error-msg" id="loginError">Please enter a valid @gmail.com address and a 6+ character password.</div>
+        <button type="submit" class="btn-primary">Verify & Sign In</button>
+      </form>
+
+      <div class="helper-note">Only verified @gmail.com accounts are supported</div>
+    </div>
+    <div class="main-app" id="mainApp">
+      <div class="top-bar">
+        <strong style="font-size: 20px; color: #ffffff; letter-spacing: -0.5px;">SnapTube</strong>
+        <div class="top-icons">
+          <button type="button" class="icon-btn" title="Notifications" onclick="openOverlay('notifPanel')">
+            ♥<span class="badge-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" title="Messages" onclick="openOverlay('dmPanel')">
+            ✉<span class="badge-dot"></span>
+          </button>
+          <button type="button" class="icon-btn" title="Logout" onclick="logout()">🚪</button>
+        </div>
+      </div>
+
+      <div class="scroll-content">
+        <div class="tab-view active" id="tab-home">
+          <div class="stories" id="storiesBar">
+            <div class="story-item" onclick="triggerStoryAction()">
+              <div class="story-circle no-story" id="myStoryRing">
+                <div class="story-inner" id="myStoryThumb">+</div>
+                <div class="story-add-badge" onclick="event.stopPropagation(); document.getElementById('storyFileInput').click();">+</div>
+              </div>
+              <span id="myStoryLabel">Your Story</span>
+            </div>
+
+            <div class="story-item" onclick="viewPhotoStory('Ananya', 'https://unsplash.com', 'Morning waves at Marina Beach 🌊')">
+              <div class="story-circle"><div class="story-inner"><img src="https://unsplash.com" alt="Ananya" /></div></div>
+              Ananya
+            </div>
+
+            <div class="story-item" onclick="viewPhotoStory('Vikram', 'https://unsplash.com', 'Upgraded my midnight coding desk 💻')">
+              <div class="story-circle"><div class="story-inner"><img src="https://unsplash.com" alt="Vikram" /></div></div>
+              Vikram
+            </div>
+
+            <div class="story-item" onclick="viewPhotoStory('Priya', 'https://unsplash.com', 'Studio session in progress 🎧')">
+              <div class="story-circle"><div class="story-inner"><img src="https://unsplash.com" alt="Priya" /></div></div>
+              Priya
+            </div>
+          </div>
+
+          <div id="feedList">
+            <div class="ig-post">
+              <div class="ig-post-header">
+                <div class="ig-user-info">
+                  <img class="ig-avatar" src="https://unsplash.com" alt="Ananya" />
+                  <div>
+                    <strong style="font-size:13px;">ananya.travels</strong>
+                    <div style="font-size:11px; color:#71717a;">Ooty, Tamil Nadu</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-follow-sm" onclick="toggleFollow(this)">Follow</button>
+              </div>
+              <div class="ig-media-box" ondblclick="doubleTapLike(this)">
+                <img src="https://unsplash.com" alt="Mountain Valley" />
+                <div class="double-tap-heart">♥</div>
+                <span class="media-tag">HD Photo</span>
+              </div>
+              <div class="ig-action-bar">
+                <div class="ig-left-icons">
+                  <span class="ig-icon-btn like-btn" onclick="toggleLike(this)">♥</span>
+                  <span class="ig-icon-btn" onclick="openComments('ananya.travels')">💬</span>
+                  <span class="ig-icon-btn" onclick="showToast('Post link copied!')">➤</span>
+                </div>
+                <span class="ig-icon-btn" onclick="toggleSave(this)">🔖</span>
+              </div>
+              <div class="ig-post-meta">
+                <div><strong class="like-count">1,428</strong> likes</div>
+                <div style="margin-top:3px;"><strong>ananya.travels</strong> Chasing golden hour through the misty hills ⛰️✨</div>
+                <div style="color:#71717a; font-size:11px; margin-top:4px; cursor:pointer;" onclick="openComments('ananya.travels')">View all 48 comments • 2h ago</div>
+              </div>
+            </div>
+
+            <div class="ig-post">
+              <div class="ig-post-header">
+                <div class="ig-user-info">
+                  <img class="ig-avatar" src="https://unsplash.com" alt="Vikram" />
+                  <div>
+                    <strong style="font-size:13px;">vikram.tech</strong>
+                    <div style="font-size:11px; color:#71717a;">Chennai, India</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-follow-sm" onclick="toggleFollow(this)">Follow</button>
+              </div>
+              <div class="ig-media-box" ondblclick="doubleTapLike(this)">
+                <img src="https://unsplash.com" alt="Tech Setup" />
+                <div class="double-tap-heart">♥</div>
+                <span class="media-tag">0:45 Reel</span>
+              </div>
+              <div class="ig-action-bar">
+                <div class="ig-left-icons">
+                  <span class="ig-icon-btn like-btn" onclick="toggleLike(this)">♥</span>
+                  <span class="ig-icon-btn" onclick="openComments('vikram.tech')">💬</span>
+                  <span class="ig-icon-btn" onclick="showToast('Post link copied!')">➤</span>
+                </div>
+                <span class="ig-icon-btn" onclick="toggleSave(this)">🔖</span>
+              </div>
+              <div class="ig-post-meta">
+                <div><strong class="like-count">3,890</strong> likes</div>
+                <div style="margin-top:3px;"><strong>vikram.tech</strong> Clean desk, clear mind. Building the future of web apps 💻🚀</div>
+                <div style="color:#71717a; font-size:11px; margin-top:4px; cursor:pointer;" onclick="openComments('vikram.tech')">View all 112 comments • 5h ago</div>
+              </div>
+            </div>
+
+            <div class="ig-post">
+              <div class="ig-post-header">
+                <div class="ig-user-info">
+                  <img class="ig-avatar" src="https://unsplash.com" alt="Priya" />
+                  <div>
+                    <strong style="font-size:13px;">priya.eats</strong>
+                    <div style="font-size:11px; color:#71717a;">Bengaluru, India</div>
+                  </div>
+                </div>
+                <button type="button" class="btn-follow-sm" onclick="toggleFollow(this)">Follow</button>
+              </div>
+              <div class="ig-media-box" ondblclick="doubleTapLike(this)">
+                <img src="https://unsplash.com" alt="Food Feast" />
+                <div class="double-tap-heart">♥</div>
+                <span class="media-tag">Photo</span>
+              </div>
+              <div class="ig-action-bar">
+                <div class="ig-left-icons">
+                  <span class="ig-icon-btn like-btn" onclick="toggleLike(this)">♥</span>
+                  <span class="ig-icon-btn" onclick="openComments('priya.eats')">💬</span>
+                  <span class="ig-icon-btn" onclick="showToast('Post link copied!')">➤</span>
+                </div>
+                <span class="ig-icon-btn" onclick="toggleSave(this)">🔖</span>
+              </div>
+              <div class="ig-post-meta">
+                <div><strong class="like-count">954</strong> likes</div>
+                <div style="margin-top:3px;"><strong>priya.eats</strong> Sunday brunch done right! Tag someone who loves good food 🍽️🔥</div>
+                <div style="color:#71717a; font-size:11px; margin-top:4px; cursor:pointer;" onclick="openComments('priya.eats')">View all 29 comments • 8h ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-view" id="tab-explore">
+          <div class="explore-wrap">
+            <input type="text" id="exploreSearch" class="search-bar" placeholder="Search photos, reels, or creators..." onkeyup="filterExplore()" />
+            <div class="pills">
+              <span class="pill active" onclick="selectCategory(this, 'all')">For You</span>
+              <span class="pill" onclick="selectCategory(this, 'travel')">Travel</span>
+              <span class="pill" onclick="selectCategory(this, 'tech')">Tech</span>
+              <span class="pill" onclick="selectCategory(this, 'music')">Music</span>
+              <span class="pill" onclick="selectCategory(this, 'food')">Food</span>
+            </div>
+            <div class="explore-grid" id="exploreGrid">
+              <div class="explore-tile" data-cat="travel" onclick="showToast('Viewing Mountain Sunset')">
+                <img src="https://unsplash.com" alt="Travel" />
+                <div class="explore-label">Mountain Escape</div>
+              </div>
+              <div class="explore-tile" data-cat="tech" onclick="showToast('Viewing Coding Workspace')">
+                <img src="https://unsplash.com" alt="Tech" />
+                <div class="explore-label">Dev Setup 2026</div>
+              </div>
+              <div class="explore-tile" data-cat="music" onclick="showToast('Playing Live Concert')">
+                <img src="https://unsplash.com" alt="Music" />
+                <div class="explore-label">Night Studio</div>
+              </div>
+              <div class="explore-tile" data-cat="food" onclick="showToast('Viewing Gourmet Dish')">
+                <img src="https://unsplash.com" alt="Food" />
+                <div class="explore-label">Weekend Feast</div>
+              </div>
+              <div class="explore-tile" data-cat="travel" onclick="showToast('Viewing Ocean Waves')">
+                <img src="https://unsplash.com" alt="Beach" />
+                <div class="explore-label">Marina Sunrise</div>
+              </div>
+              <div class="explore-tile" data-cat="tech" onclick="showToast('Viewing Hardware Build')">
+                <img src="https://unsplash.com" alt="Circuit" />
+                <div class="explore-label">Next-Gen AI</div>
+              </div>
+              <div class="explore-tile" data-cat="travel" onclick="showToast('Viewing Night Skyline')">
+                <img src="https://unsplash.com" alt="City" />
+                <div class="explore-label">City Lights</div>
+              </div>
+              <div class="explore-tile" data-cat="music" onclick="showToast('Playing Acoustic Session')">
+                <img src="https://unsplash.com" alt="Guitar" />
+                <div class="explore-label">Unplugged</div>
+              </div>
+              <div class="explore-tile" data-cat="food" onclick="showToast('Viewing Coffee Art')">
+                <img src="https://unsplash.com" alt="Coffee" />
+                <div class="explore-label">Filter Coffee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-view" id="tab-create">
+          <div class="create-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <h2 style="font-size: 18px;">New Post</h2>
+              <span style="font-size:12px; color:#1d9bf0; cursor:pointer;" onclick="document.getElementById('postFileInput').click()">Choose Photo</span>
+            </div>
+
+            <input type="file" id="postFileInput" accept="image/*" style="display:none;" onchange="previewPostImage(event)" />
+
+            <div class="upload-dropzone" onclick="document.getElementById('postFileInput').click()">
+              <img id="postPreviewImg" src="" alt="Preview" />
+              <div id="uploadPlaceholder">
+                <div style="font-size:28px; margin-bottom:8px;">📷</div>
+                <div style="font-size:14px; font-weight:600; color:#e4e4e7;">Tap to select photo from gallery</div>
+                <div style="font-size:11px; color:#71717a; margin-top:4px;">Supports JPG, PNG, WEBP</div>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label>Write a caption</label>
+              <textarea id="newPostCaption" class="textarea-field" placeholder="Share what's happening..."></textarea>
+            </div>
+
+            <div class="input-group">
+              <label>Location (Optional)</label>
+              <input type="text" id="newPostLocation" class="input-field" placeholder="e.g., Chennai, Tamil Nadu" />
+            </div>
+
+            <button type="button" class="btn-primary" onclick="publishPost()">Share Post</button>
+          </div>
+        </div>
+
+        <div class="tab-view" id="tab-reels">
+          <div class="reel-container" onclick="toggleReelPlay()">
+            <img id="reelBgImg" class="reel-bg-img" src="https://unsplash.com" alt="Reel" />
+            <div class="reel-overlay-ui">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:16px;">Reels</strong>
+                <span id="reelStatus" style="font-size:11px; color:#ffffff; background:rgba(0,0,0,0.6); padding:4px 10px; border-radius:12px;">▶ Playing</span>
+              </div>
+
+              <div class="reel-side-actions" onclick="event.stopPropagation()">
+                <button type="button" class="reel-btn" onclick="this.style.color='#1d9bf0'; showToast('Liked Reel!')">♥</button>
+                <button type="button" class="reel-btn" onclick="openComments('Reels Creator')">💬</button>
+                <button type="button" class="reel-btn" onclick="nextReel()">⏭</button>
+              </div>
+
+              <div>
+                <strong id="reelCreator" style="font-size:14px;">@city.nights</strong>
+                <p id="reelDesc" style="font-size:12px; color:#e4e4e7; margin-top:4px; max-width:80%;">Midnight drive through downtown lights 🌃 • Original Audio 🎵</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-view" id="tab-profile">
+          <div class="profile-wrap">
+            <div class="profile-top">
+              <div class="profile-header">
+                <div class="profile-avatar-lg" id="profileInitial">U</div>
+                <div class="profile-stats-inline">
+                  <div><strong id="userPostCount">3</strong><small>Posts</small></div>
+                  <div><strong>1,480</strong><small>Followers</small></div>
+                  <div><strong>312</strong><small>Following</small></div>
+                </div>
+              </div>
+              <h2 id="profileName" style="font-size: 16px;">User</h2>
+              <div id="profileEmail" style="font-size: 12px; color: #1d9bf0; margin-top: 2px;">user@gmail.com</div>
+              <div style="font-size: 12px; color: #d4d4d8; margin-top: 6px;">Creator • Watch & Share on SnapTube 📸</div>
+              <div style="display:flex; gap:8px; margin-top:14px;">
+                <button type="button" class="btn-primary" style="background:#18181b; border:1px solid #27272a; padding:9px; font-size:13px;" onclick="switchTab('create')">+ New Post</button>
+                <button type="button" class="btn-primary" style="background:#18181b; border:1px solid #27272a; padding:9px; font-size:13px;" onclick="logout()">Sign Out</button>
+              </div>
+            </div>
+
+            <div class="profile-grid-header">⊞ POSTS</div>
+            <div class="profile-photo-grid" id="profilePhotoGrid">
+              <img src="https://unsplash.com" alt="Post 1" />
+              <img src="https://unsplash.com" alt="Post 2" />
+              <img src="https://unsplash.com" alt="Post 3" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active" id="nav-home" onclick="switchTab('home')">🏠<br>Home</div>
+        <div class="nav-item" id="nav-explore" onclick="switchTab('explore')">🔍<br>Explore</div>
+        <div class="nav-create" onclick="switchTab('create')">➕</div>
+        <div class="nav-item" id="nav-reels" onclick="switchTab('reels')">🎬<br>Reels</div>
+        <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">👤<br>Profile</div>
+      </div>
+    </div>
+
+    <div class="overlay-panel" id="dmPanel">
+      <div class="overlay-header">
+        <strong id="dmHeaderTitle">Direct Messages</strong>
+        <span style="cursor:pointer; color:#1d9bf0; font-size:13px;" onclick="closeDmPanel()">Close</span>
+      </div>
+
+      <div class="chat-list" id="contactListView">
+        <div class="contact-card" onclick="openChat('Ananya Roy')">
+          <div class="ig-user-info">
+            <img class="ig-avatar" src="https://unsplash.com" alt="Ananya" />
+            <div>
+              <strong style="font-size:14px;">Ananya Roy</strong>
+              <div style="font-size:12px; color:#a1a1aa;">Sent you a travel reel • 15m</div>
+            </div>
+          </div>
+          <span style="font-size:11px; color:#1d9bf0;">Online</span>
+        </div>
+
+        <div class="contact-card" onclick="openChat('Vikram Kumar')">
+          <div class="ig-user-info">
+            <img class="ig-avatar" src="https://unsplash.com" alt="Vikram" />
+            <div>
+              <strong style="font-size:14px;">Vikram Kumar</strong>
+              <div style="font-size:12px; color:#a1a1aa;">Check out my new setup post!</div>
+            </div>
+          </div>
+          <span style="font-size:11px; color:#71717a;">1h ago</span>
+        </div>
+      </div>
+
+      <div id="chatThreadView" style="display:none; flex:1; flex-direction:column; overflow:hidden;">
+        <div class="chat-messages" id="chatMessagesBox"></div>
+        <div class="chat-input-bar">
+          <input type="text" id="chatInput" class="input-field" placeholder="Message..." />
+          <button type="button" class="btn-primary" style="width:auto; margin:0; padding:0 16px;" onclick="sendChatMessage()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-panel" id="notifPanel">
+      <div class="overlay-header">
+        <strong>Activity</strong>
+        <span style="cursor:pointer; color:#1d9bf0; font-size:13px;" onclick="closeOverlay('notifPanel')">Close</span>
+      </div>
+      <div class="chat-list">
+        <div class="contact-card">
+          <div style="font-size:13px;"><strong>ananya.travels</strong> liked your photo. <span style="color:#71717a;">• 12m</span></div>
+        </div>
+        <div class="contact-card">
+          <div style="font-size:13px;"><strong>vikram.tech</strong> started following you. <span style="color:#71717a;">• 45m</span></div>
+        </div>
+        <div class="contact-card">
+          <div style="font-size:13px;"><strong>priya.eats</strong> commented: "Love this shot! 🔥" <span style="color:#71717a;">• 2h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-panel" id="commentPanel">
+      <div class="overlay-header">
+        <strong id="commentHeader">Comments</strong>
+        <span style="cursor:pointer; color:#1d9bf0; font-size:13px;" onclick="closeOverlay('commentPanel')">Close</span>
+      </div>
+      <div class="chat-messages" id="commentsList">
+        <div class="msg-bubble msg-them"><strong>vikram.tech:</strong> Clean aesthetic! 🔥</div>
+        <div class="msg-bubble msg-them"><strong>ananya.travels:</strong> Amazing shot 👏</div>
+      </div>
+      <div class="chat-input-bar">
+        <input type="text" id="commentInput" class="input-field" placeholder="Add a comment..." />
+        <button type="button" class="btn-primary" style="width:auto; margin:0; padding:0 16px;" onclick="postComment()">Post</button>
+      </div>
+    </div>
+
+    <div class="overlay-panel" id="storyPanel" style="background:#000000;">
+      <div style="position:relative; width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:18px; z-index:2;">
+        <div>
+          <div class="story-progress-bar"><div class="story-progress-fill"></div></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="storyUser" style="font-size:15px; text-shadow:0 2px 6px rgba(0,0,0,0.8);">Story</strong>
+            <span style="cursor:pointer; font-size:20px; padding:4px 8px;" onclick="closeOverlay('storyPanel')">✕</span>
+          </div>
+        </div>
+        <div style="background:rgba(0,0,0,0.65); backdrop-filter:blur(6px); padding:12px 16px; border-radius:14px; text-align:center;">
+          <p id="storyCaptionText" style="font-size:14px; color:#ffffff;"></p>
+        </div>
+      </div>
+      <img id="storyFullImg" src="" alt="Story" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;" />
+    </div>
+  </div>
+  <script>
+    let currentUserEmail = "";
+    let currentUserName = "";
+    let uploadedStoryImg = "";
+    let selectedPostImgData = "";
+    let currentReelIndex = 0;
+
+    const reelsData = [
+      {
+        creator: "@city.nights",
+        img: "https://unsplash.com",
+        desc: "Midnight drive through downtown lights 🌃 • Original Audio 🎵"
+      },
+      {
+        creator: "@vikram.tech",
+        img: "https://unsplash.com",
+        desc: "Inside my custom PC build & AI workstation 💻 • Synthwave"
+      },
+      {
+        creator: "@ananya.travels",
+        img: "https://unsplash.com",
+        desc: "Golden sunrise waves on the coast 🌊 • Chill Acoustic"
+      }
+    ];
+
+    window.onload = function() {
+      const savedEmail = localStorage.getItem("snaptube_gmail");
+      if (savedEmail && savedEmail.endsWith("@gmail.com")) {
+        completeLogin(savedEmail);
+      }
+    };
+
+    function verifyAndLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("gmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("passwordInput").value;
+      const errorBox = document.getElementById("loginError");
+
+      const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/;
+      if (!gmailRegex.test(email) || password.length < 6) {
+        errorBox.style.display = "block";
+        return;
+      }
+
+      errorBox.style.display = "none";
+      localStorage.setItem("snaptube_gmail", email);
+      completeLogin(email);
+    }
+
+    function completeLogin(email) {
+      currentUserEmail = email;
+      const rawName = email.split("@")[0];
+      currentUserName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+
+      document.getElementById("profileName").textContent = currentUserName;
+      document.getElementById("profileEmail").textContent = currentUserEmail;
+      document.getElementById("profileInitial").textContent = currentUserName.charAt(0).toUpperCase();
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "flex";
+    }
+
+    function logout() {
+      localStorage.removeItem("snaptube_gmail");
+      document.getElementById("gmailInput").value = "";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(function(el) { el.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.remove("active"); });
+
+      document.getElementById("tab-" + tabName).classList.add("active");
+      const navBtn = document.getElementById("nav-" + tabName);
+      if (navBtn) navBtn.classList.add("active");
+    }
+
+    /* ================= REAL PHOTO STORY UPLOAD & VIEW ================= */
+    function triggerStoryAction() {
+      if (uploadedStoryImg) {
+        viewPhotoStory(currentUserName + " (Your Story)", uploadedStoryImg, "Shared just now ✨");
+      } else {
+        document.getElementById("storyFileInput").click();
+      }
+    }
+
+    function handleStoryUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedStoryImg = e.target.result;
+        const ring = document.getElementById("myStoryRing");
+        const thumb = document.getElementById("myStoryThumb");
+        ring.classList.remove("no-story");
+        thumb.innerHTML = '<img src="' + uploadedStoryImg + '" alt="Your Story" />';
+        document.getElementById("myStoryLabel").textContent = "Your Story";
+        showToast("Added to your story!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function viewPhotoStory(user, imgUrl, caption) {
+      document.getElementById("storyUser").textContent = user;
+      document.getElementById("storyFullImg").src = imgUrl;
+      document.getElementById("storyCaptionText").textContent = caption;
+      openOverlay("storyPanel");
+    }
+
+    /* ================= INSTAGRAM DOUBLE-TAP & LIKE ================= */
+    function toggleLike(btn) {
+      const post = btn.closest(".ig-post");
+      const countEl = post.querySelector(".like-count");
+      let currentVal = parseInt(countEl.textContent.replace(/,/g, ""), 10);
+
+      if (btn.classList.contains("liked")) {
+        btn.classList.remove("liked");
+        countEl.textContent = (currentVal - 1).toLocaleString();
+      } else {
+        btn.classList.add("liked");
+        countEl.textContent = (currentVal + 1).toLocaleString();
+      }
+    }
+
+    function doubleTapLike(mediaBox) {
+      const heart = mediaBox.querySelector(".double-tap-heart");
+      heart.classList.add("pop");
+      setTimeout(function() { heart.classList.remove("pop"); }, 650);
+
+      const post = mediaBox.closest(".ig-post");
+      const likeBtn = post.querySelector(".like-btn");
+      if (!likeBtn.classList.contains("liked")) {
+        toggleLike(likeBtn);
+      }
+    }
+
+    function toggleFollow(btn) {
+      btn.classList.toggle("following");
+      btn.textContent = btn.classList.contains("following") ? "Following" : "Follow";
+    }
+
+    function toggleSave(btn) {
+      btn.classList.toggle("saved");
+      showToast(btn.classList.contains("saved") ? "Saved to collection" : "Removed from saved");
+    }
+
+    /* ================= REAL PHOTO POST UPLOAD ================= */
+    function previewPostImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        selectedPostImgData = e.target.result;
+        const previewImg = document.getElementById("postPreviewImg");
+        previewImg.src = selectedPostImgData;
+        previewImg.style.display = "block";
+        document.getElementById("uploadPlaceholder").style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishPost() {
+      const caption = document.getElementById("newPostCaption").value.trim();
+      const location = document.getElementById("newPostLocation").value.trim() || "SnapTube Creator";
+
+      if (!selectedPostImgData) {
+        showToast("Please select a photo first");
+        return;
+      }
+
+      const feedList = document.getElementById("feedList");
+      const newPost = document.createElement("div");
+      newPost.className = "ig-post";
+      newPost.innerHTML =
+        '<div class="ig-post-header">' +
+          '<div class="ig-user-info">' +
+            '<div class="ig-avatar">' + currentUserName.charAt(0).toUpperCase() + '</div>' +
+            '<div>' +
+              '<strong style="font-size:13px;">' + currentUserName.toLowerCase() + '</strong>' +
+              '<div style="font-size:11px; color:#71717a;">' + location + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span style="font-size:11px; color:#1d9bf0; font-weight:600;">Just now</span>' +
+        '</div>' +
+        '<div class="ig-media-box" ondblclick="doubleTapLike(this)">' +
+          '<img src="' + selectedPostImgData + '" alt="User Post" />' +
+          '<div class="double-tap-heart">♥</div>' +
+          '<span class="media-tag">Photo</span>' +
+        '</div>' +
+        '<div class="ig-action-bar">' +
+          '<div class="ig-left-icons">' +
+            '<span class="ig-icon-btn like-btn" onclick="toggleLike(this)">♥</span>' +
+            '<span class="ig-icon-btn" onclick="openComments(\'' + currentUserName + '\')">💬</span>' +
+            '<span class="ig-icon-btn" onclick="showToast(\'Post link copied!\')">➤</span>' +
+          '</div>' +
+          '<span class="ig-icon-btn" onclick="toggleSave(this)">🔖</span>' +
+        '</div>' +
+        '<div class="ig-post-meta">' +
+          '<div><strong class="like-count">1</strong> likes</div>' +
+          '<div style="margin-top:3px;"><strong>' + currentUserName.toLowerCase() + '</strong> ' + (caption || 'Shared a new photo ✨') + '</div>' +
+        '</div>';
+
+      feedList.prepend(newPost);
+
+      const profileGrid = document.getElementById("profilePhotoGrid");
+      const gridImg = document.createElement("img");
+      gridImg.src = selectedPostImgData;
+      profileGrid.prepend(gridImg);
+
+      const postCountEl = document.getElementById("userPostCount");
+      postCountEl.textContent = parseInt(postCountEl.textContent, 10) + 1;
+
+      selectedPostImgData = "";
+      document.getElementById("postPreviewImg").style.display = "none";
+      document.getElementById("uploadPlaceholder").style.display = "block";
+      document.getElementById("newPostCaption").value = "";
+      document.getElementById("newPostLocation").value = "";
+
+      switchTab("home");
+      showToast("Posted to your feed!");
+    }
+
+    /* ================= EXPLORE & REELS ================= */
+    function selectCategory(pillEl, category) {
+      document.querySelectorAll(".pill").forEach(function(p) { p.classList.remove("active"); });
+      pillEl.classList.add("active");
+      document.querySelectorAll(".explore-tile").forEach(function(tile) {
+        tile.style.display = (category === "all" || tile.dataset.cat === category) ? "block" : "none";
+      });
+    }
+
+    function filterExplore() {
+      const query = document.getElementById("exploreSearch").value.toLowerCase();
+      document.querySelectorAll(".explore-tile").forEach(function(tile) {
+        tile.style.display = tile.textContent.toLowerCase().includes(query) ? "block" : "none";
+      });
+    }
+
+    function toggleReelPlay() {
+    
+      const status = document.getElementById("reelStatus");
+      <script>
+    let currentUserEmail = "";
+    let currentUserName = "";
+    let uploadedStoryImg = "";
+    let selectedPostImgData = "";
+    let currentReelIndex = 0;
+
+    const reelsData = [
+      {
+        creator: "@city.nights",
+        img: "https://unsplash.com",
+        desc: "Midnight drive through downtown lights • Original Audio"
+      },
+      {
+        creator: "@vikram.tech",
+        img: "https://unsplash.com",
+        desc: "Inside my custom PC build & AI workstation • Synthwave"
+      },
+      {
+        creator: "@ananya.travels",
+        img: "https://unsplash.com",
+        desc: "Golden sunrise waves on the coast • Chill Acoustic"
+      }
+    ];
+
+    window.onload = function() {
+      const savedEmail = localStorage.getItem("snaptube_gmail");
+      if (savedEmail && savedEmail.endsWith("@gmail.com")) {
+        completeLogin(savedEmail);
+      }
+    };
+
+    function verifyAndLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("gmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("passwordInput").value;
+      const errorBox = document.getElementById("loginError");
+
+      const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/;
+      if (!gmailRegex.test(email) || password.length < 6) {
+        errorBox.style.display = "block";
+        return;
+      }
+
+      errorBox.style.display = "none";
+      localStorage.setItem("snaptube_gmail", email);
+      completeLogin(email);
+    }
+
+    function completeLogin(email) {
+      currentUserEmail = email;
+      const rawName = email.split("@")[0];
+      currentUserName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+
+      document.getElementById("profileName").textContent = currentUserName;
+      document.getElementById("profileEmail").textContent = currentUserEmail;
+      document.getElementById("profileInitial").textContent = currentUserName.charAt(0).toUpperCase();
+
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "flex";
+    }
+
+    function logout() {
+      localStorage.removeItem("snaptube_gmail");
+      document.getElementById("gmailInput").value = "";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(function(el) { el.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(el) { el.classList.remove("active"); });
+
+      document.getElementById("tab-" + tabName).classList.add("active");
+      const navBtn = document.getElementById("nav-" + tabName);
+      if (navBtn) navBtn.classList.add("active");
+    }
+
+    function triggerStoryAction() {
+      if (uploadedStoryImg) {
+        viewPhotoStory(currentUserName + " (Your Story)", uploadedStoryImg, "Shared just now");
+      } else {
+        document.getElementById("storyFileInput").click();
+      }
+    }
+
+    function handleStoryUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedStoryImg = e.target.result;
+        const ring = document.getElementById("myStoryRing");
+        const thumb = document.getElementById("myStoryThumb");
+        ring.classList.remove("no-story");
+        thumb.innerHTML = '<img src="' + uploadedStoryImg + '" alt="Your Story" />';
+        document.getElementById("myStoryLabel").textContent = "Your Story";
+        showToast("Added to your story!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function viewPhotoStory(user, imgUrl, caption) {
+      document.getElementById("storyUser").textContent = user;
+      document.getElementById("storyFullImg").src = imgUrl;
+      document.getElementById("storyCaptionText").textContent = caption;
+      openOverlay("storyPanel");
+    }
+
+    function toggleLike(btn) {
+      const post = btn.closest(".ig-post");
+      const countEl = post.querySelector(".like-count");
+      let currentVal = parseInt(countEl.textContent.replace(/,/g, ""), 10);
+
+      if (btn.classList.contains("liked")) {
+        btn.classList.remove("liked");
+        countEl.textContent = (currentVal - 1).toLocaleString();
+      } else {
+        btn.classList.add("liked");
+        countEl.textContent = (currentVal + 1).toLocaleString();
+      }
+    }
+
+    function doubleTapLike(mediaBox) {
+      const heart = mediaBox.querySelector(".double-tap-heart");
+      heart.classList.add("pop");
+      setTimeout(function() { heart.classList.remove("pop"); }, 650);
+
+      const post = mediaBox.closest(".ig-post");
+      const likeBtn = post.querySelector(".like-btn");
+      if (!likeBtn.classList.contains("liked")) {
+        toggleLike(likeBtn);
+      }
+    }
+
+    function toggleFollow(btn) {
+      btn.classList.toggle("following");
+      btn.textContent = btn.classList.contains("following") ? "Following" : "Follow";
+    }
+
+    function toggleSave(btn) {
+      btn.classList.toggle("saved");
+      showToast(btn.classList.contains("saved") ? "Saved to collection" : "Removed from saved");
+    }
+
+    function previewPostImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        selectedPostImgData = e.target.result;
+        const previewImg = document.getElementById("postPreviewImg");
+        previewImg.src = selectedPostImgData;
+        previewImg.style.display = "block";
+        document.getElementById("uploadPlaceholder").style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishPost() {
+      const caption = document.getElementById("newPostCaption").value.trim();
+      const location = document.getElementById("newPostLocation").value.trim() || "SnapTube Creator";
+
+      if (!selectedPostImgData) {
+        showToast("Please select a photo first");
+        return;
+      }
+
+      const feedList = document.getElementById("feedList");
+      const newPost = document.createElement("div");
+      newPost.className = "ig-post";
+      newPost.innerHTML =
+        '<div class="ig-post-header">' +
+          '<div class="ig-user-info">' +
+            '<div class="ig-avatar">' + currentUserName.charAt(0).toUpperCase() + '</div>' +
+            '<div>' +
+              '<strong style="font-size:13px;">' + currentUserName.toLowerCase() + '</strong>' +
+              '<div style="font-size:11px; color:#71717a;">' + location + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span style="font-size:11px; color:#1d9bf0; font-weight:600;">Just now</span>' +
+        '</div>' +
+        '<div class="ig-media-box" ondblclick="doubleTapLike(this)">' +
+          '<img src="' + selectedPostImgData + '" alt="User Post" />' +
+          '<div class="double-tap-heart">&#9829;</div>' +
+          '<span class="media-tag">Photo</span>' +
+        '</div>' +
+        '<div class="ig-action-bar">' +
+          '<div class="ig-left-icons">' +
+            '<span class="ig-icon-btn like-btn" onclick="toggleLike(this)">&#9829;</span>' +
+            '<span class="ig-icon-btn" onclick="openComments(\'' + currentUserName + '\')">&#128172;</span>' +
+            '<span class="ig-icon-btn" onclick="showToast(\'Post link copied!\')">&#10148;</span>' +
+          '</div>' +
+          '<span class="ig-icon-btn" onclick="toggleSave(this)">&#128278;</span>' +
+        '</div>' +
+        '<div class="ig-post-meta">' +
+          '<div><strong class="like-count">1</strong> likes</div>' +
+          '<div style="margin-top:3px;"><strong>' + currentUserName.toLowerCase() + '</strong> ' + (caption || 'Shared a new photo') + '</div>' +
+        '</div>';
+
+      feedList.prepend(newPost);
+
+      const profileGrid = document.getElementById("profilePhotoGrid");
+      const gridImg = document.createElement("img");
+      gridImg.src = selectedPostImgData;
+      profileGrid.prepend(gridImg);
+
+      const postCountEl = document.getElementById("userPostCount");
+      postCountEl.textContent = parseInt(postCountEl.textContent, 10) + 1;
+
+      selectedPostImgData = "";
+      document.getElementById("postPreviewImg").style.display = "none";
+      document.getElementById("uploadPlaceholder").style.display = "block";
+      document.getElementById("newPostCaption").value = "";
+      document.getElementById("newPostLocation").value = "";
+
+      switchTab("home");
+      showToast("Posted to your feed!");
+    }
+      function selectCategory(pillEl, category) {
+      document.querySelectorAll(".pill").forEach(function(p) { p.classList.remove("active"); });
+      pillEl.classList.add("active");
+      document.querySelectorAll(".explore-tile").forEach(function(tile) {
+        tile.style.display = (category === "all" || tile.dataset.cat === category) ? "block" : "none";
+      });
+    }
+
+    function filterExplore() {
+      const query = document.getElementById("exploreSearch").value.toLowerCase();
+      document.querySelectorAll(".explore-tile").forEach(function(tile) {
+        tile.style.display = tile.textContent.toLowerCase().includes(query) ? "block" : "none";
+      });
+    }
+
+    function toggleReelPlay() {
+      const status = document.getElementById("reelStatus");
+      status.textContent = status.textContent.includes("Playing") ? "Paused" : "Playing";
+    }
+
+    function nextReel() {
+      currentReelIndex = (currentReelIndex + 1) % reelsData.length;
+      const item = reelsData[currentReelIndex];
+      document.getElementById("reelCreator").textContent = item.creator;
+      document.getElementById("reelBgImg").src = item.img;
+      document.getElementById("reelDesc").textContent = item.desc;
+      document.getElementById("reelStatus").textContent = "Playing";
+    }
+
+    function openOverlay(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeOverlay(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function openChat(contactName) {
+      document.getElementById("dmHeaderTitle").textContent = contactName;
+      document.getElementById("contactListView").style.display = "none";
+      document.getElementById("chatThreadView").style.display = "flex";
+      document.getElementById("chatMessagesBox").innerHTML =
+        '<div class="msg-bubble msg-them">Hey ' + currentUserName + '! Loving your posts on SnapTube</div>';
+    }
+
+    function closeDmPanel() {
+      document.getElementById("dmHeaderTitle").textContent = "Direct Messages";
+      document.getElementById("chatThreadView").style.display = "none";
+      document.getElementById("contactListView").style.display = "flex";
+      closeOverlay("dmPanel");
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById("chatMessagesBox");
+      box.innerHTML += '<div class="msg-bubble msg-me">' + text + '</div>';
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+
+      setTimeout(function() {
+        box.innerHTML += '<div class="msg-bubble msg-them">Awesome! Let us catch up soon</div>';
+        box.scrollTop = box.scrollHeight;
+      }, 600);
+    }
+
+    function openComments(author) {
+      document.getElementById("commentHeader").textContent = "Comments • " + author;
+      openOverlay("commentPanel");
+    }
+
+    function postComment() {
+      const input = document.getElementById("commentInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = document.getElementById("commentsList");
+      list.innerHTML += '<div class="msg-bubble msg-me"><strong>' + currentUserName.toLowerCase() + ':</strong> ' + text + '</div>';
+      input.value = "";
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = message;
+      toast.style.display = "block";
+      setTimeout(function() { toast.style.display = "none"; }, 2000);
+    }
+  </script>
+
+</body>
+</html>
+      
