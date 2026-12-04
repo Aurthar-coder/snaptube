@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapTube — Watch • Share • Connect</title>
+  <style>
+    :root {
+      /* High-Attraction Human-Centric Palette */
+      --bg-app: #0b0b10;
+      --bg-card: #15151f;
+      --bg-elevated: #1f1f2e;
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+
+      /* Dopamine & Energy Gradients */
+      --grad-brand: linear-gradient(135deg, #ff2e63 0%, #ff7b00 50%, #7b2cbf 100%);
+      --grad-story: linear-gradient(45deg, #ff9a00, #ff2e63, #a855f7, #08d9d6);
+      --grad-cta: linear-gradient(90deg, #ff2e63, #ff6b35);
+
+      /* Vibrant Accents */
+      --accent-pink: #ff2e63;
+      --accent-cyan: #08d9d6;
+      --accent-gold: #ffb703;
+      --accent-purple: #9d4edd;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #050508;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* Mobile App Container */
+    .phone-frame {
+      width: 100%;
+      max-width: 410px;
+      min-height: 760px;
+      background: var(--bg-app);
+      border: 2px solid var(--border-subtle);
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(255, 46, 99, 0.2), 0 0 40px rgba(8, 217, 214, 0.1);
+      position: relative;
+    }
+/* ================= GMAIL LOGIN SCREEN ================= */
+    .login-screen {
+      min-height: 760px;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: radial-gradient(circle at top right, rgba(255, 46, 99, 0.28), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(8, 217, 214, 0.22), transparent 55%);
+      text-align: center;
+    }
+
+    .app-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(255, 46, 99, 0.5);
+    }
+
+    .brand-title {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #ff8fa3, #08d9d6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 28px;
+      letter-spacing: 0.6px;
+    }
+
+    /* Gmail Official Style Button */
+    .btn-gmail {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: #ffffff;
+      color: #1f1f1f;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-gmail:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 255, 255, 0.15);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* Gmail Input Fields */
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .btn-gradient {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: var(--grad-cta);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 46, 99, 0.4);
+      margin-top: 8px;
+    }
+
+    .guest-link {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--accent-cyan);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ================= GMAIL ACCOUNT PICKER MODAL ================= */
+    .gmail-modal {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 8, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gmail-card {
+      width: 100%;
+      background: #1a1a26;
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .account-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .account-row:hover {
+      border-color: var(--accent-pink);
+      background: var(--bg-elevated);
+    }
+
+    .gmail-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+    }
+/* ================= MAIN APP INTERFACE ================= */
+    .main-app {
+      display: none;
+      padding-bottom: 80px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      background: rgba(11, 11, 16, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-icons span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      margin-left: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    .stories {
+      display: flex;
+      gap: 14px;
+      padding: 12px 20px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .story-item {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .story-circle {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      padding: 3px;
+      background: var(--grad-story);
+      margin-bottom: 6px;
+      box-shadow: 0 4px 15px rgba(255, 46, 99, 0.35);
+    }
+
+    .story-circle.your-story {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .post-user {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--grad-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .btn-follow {
+      background: var(--accent-cyan);
+      color: #050508;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+<body>
+
+  <div class="phone-frame">
+    <!-- ================= SCREEN 1: GMAIL LOGIN ================= -->
+    <div class="login-screen" id="loginScreen">
+      <div class="app-icon">▶</div>
+      <div class="brand-title">SnapTube</div>
+      <div class="tagline">Watch • Share • Connect</div>
+
+      <!-- One-Tap Gmail Button -->
+      <button class="btn-gmail" onclick="openGmailModal()">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Gmail
+      </button>
+
+      <div class="divider">OR SIGN IN WITH EMAIL</div>
+
+      <!-- Manual Gmail Form -->
+      <form onsubmit="handleEmailLogin(event)">
+        <div class="input-group">
+          <label>Gmail Address</label>
+          <input type="email" id="gmailInput" class="input-field" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" class="input-field" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-gradient">Sign In to SnapTube</button>
+      </form>
+
+      <div class="guest-link" onclick="loginSuccess('Guest User')">Skip • Continue as Guest →</div>
+    </div>
+
+    <!-- ================= GMAIL ACCOUNT PICKER MODAL ================= -->
+    <div class="gmail-modal" id="gmailModal">
+      <div class="gmail-card">
+        <div style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Choose a Gmail account</div>
+        <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">to continue to SnapTube</div>
+
+        <div class="account-row" onclick="loginSuccess('Aurthar X (aurtharx@gmail.com)')">
+          <div class="gmail-avatar">A</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">Aurthar X</div>
+            <div style="font-size: 12px; color: var(--text-muted);">aurtharx@gmail.com</div>
+          </div>
+        </div>
+
+        <div class="account-row" onclick="loginSuccess('Ananya Roy (ananya.roy@gmail.com)')">
+          <div class="gmail-avatar" style="background: linear-gradient(135deg, #08d9d6, #3a86ff);">AR</div>
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">Ananya Roy</div>
+            <div style="font-size: 12px; color: var(--text-muted);">ananya.roy@gmail.com</div>
+          </div>
+        </div>
+
+        <button onclick="closeGmailModal()" style="margin-top: 18px; background: none; border: none; color: var(--text-muted); font-size: 13px; cursor: pointer;">Cancel</button>
+      </div>
+    </div>
+<!-- ================= SCREEN 2: MAIN APP FEED ================= -->
+    <div class="main-app" id="mainApp">
+      <!-- Top App Bar -->
+      <div class="top-bar">
+        <strong style="font-size: 20px; color: #ff2e63;">SnapTube</strong>
+        <div class="top-icons">
+          <span>✉</span>
+          <span>🔍</span>
+          <span title="Logout" onclick="logout()">🚪</span>
+        </div>
+      </div>
+
+      <!-- Logged-In Gmail Status Banner -->
+      <div style="padding: 8px 20px; background: rgba(8, 217, 214, 0.12); color: var(--accent-cyan); font-size: 12px; display: flex; justify-content: space-between;">
+        <span>Signed in via Gmail: <strong id="loggedUser">Aurthar X</strong></span>
+        <span style="cursor: pointer; text-decoration: underline;" onclick="logout()">Switch</span>
+      </div>
+
+      <!-- Stories Row -->
+      <div class="stories">
+        <div class="story-item">
+          <div class="story-circle your-story"><div class="story-inner">+</div></div>
+          Your Story
+        </div>
+        <div class="story-item">
+          <div class="story-circle"><div class="story-inner">A</div></div>
+          Ananya
+        </div>
+        <div class="story-item">
+          <div class="story-circle"><div class="story-inner">V</div></div>
+          Vikram
+        </div>
+        <div class="story-item">
+          <div class="story-circle"><div class="story-inner">P</div></div>
+          Priya
+        </div>
+      </div>
+
+      <!-- Video Feed Post -->
+      <div class="section">
+        <div class="post-card">
+          <div class="post-user">
+            <div class="user-badge">
+              <div class="avatar-sm">TV</div>
+              <div>
+                <strong>TechVibes</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">2h ago</div>
+              </div>
+            </div>
+            <button class="btn-follow">Follow</button>
+          </div>
+
+          <div class="video-preview">
+            <div class="play-btn">▶</div>
+            <div class="video-stats">
+              <span>👁 125K</span>
+              <span>0:45</span>
+            </div>
+          </div>
+
+          <div class="post-actions">
+            <span>🧡 12.5K</span>
+            <span>💬 342</span>
+            <span>➤ Share</span>
+            <span>🔖</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explore Grid -->
+      <div class="section" style="border-bottom: none;">
+        <div class="section-header">
+          <h2 style="font-size: 17px;">Explore Trending</h2>
+          <span style="color: var(--accent-cyan); font-size: 13px;">See All</span>
+        </div>
+        <div class="explore-grid">
+          <div class="explore-tile tile-1">Travel Vibes <small>1.2M ♥</small></div>
+          <div class="explore-tile tile-2">Gaming Zone <small>856K ♥</small></div>
+          <div class="explore-tile tile-3">Music Beats <small>2.3M ♥</small></div>
+          <div class="explore-tile tile-4">Food Lovers <small>1.1M ♥</small></div>
+        </div>
+      </div>
+<!-- Bottom Navigation Bar -->
+      <div class="bottom-nav">
+        <div class="nav-item active">🏠<br>Home</div>
+        <div class="nav-item">🔍<br>Explore</div>
+        <div class="nav-create">➕</div>
+        <div class="nav-item">🎬<br>Reels</div>
+        <div class="nav-item">👤<br>Profile</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE LOGIN SCRIPT ================= -->
+  <script>
+    function openGmailModal() {
+      document.getElementById("gmailModal").style.display = "flex";
+    }
+
+    function closeGmailModal() {
+      document.getElementById("gmailModal").style.display = "none";
+    }
+
+    function handleEmailLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById("gmailInput").value;
+      loginSuccess(email);
+    }
+
+    function loginSuccess(userName) {
+      closeGmailModal();
+      document.getElementById("loggedUser").textContent = userName;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+    }
+
+    function logout() {
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+    }
+  </script>
+
+</body>
+</html>
